@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NeighborDomIndepDom.not_conjecture422d",
+    "NeighborDomIndepDom.twinBridgeGraph_invariants",
+    "NeighborDomIndepDom.indepDom_le_indep_compl_add_edges",
+    "NeighborDomIndepDom.conjecture422d_of_no_internal_edges"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

@@ -1,0 +1,75 @@
+version: "v0.4"
+project:
+  name: "Disproof and sharp repair of Graffiti.pc Conjecture 422d"
+  description: "Explicit 16-vertex counterexample, infinite 4k-vertex counterexample family, and sharp universal repair bound i(G) <= alpha(G[V - D]) + |E(G[D])| for Written on the Wall II Conjecture 422d."
+  authors: ["Ronak Patel (Avon Labs)"]
+  responsible_maintainers: ["Ronak Patel (Avon Labs)"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C69", "05C35"]
+sources:
+  - title: "Disproof and sharp repair of Graffiti.pc Conjecture 422d"
+    authors: ["Ronak Patel (Avon Labs)"]
+    type: original-proof
+    relationship: other
+    location: "Accompanying manuscript, paper.pdf"
+  - title: "Written on the Wall II, Conjecture 422d"
+    authors: ["Ermelinda DeLaViña"]
+    type: "conjecture list"
+    relationship: background
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf"
+  - title: "Graffiti.pc on the Independent-Domination Number of a Graph"
+    authors: ["Ermelinda DeLaViña", "Ryan Pepper", "Bill Waller"]
+    type: "journal article"
+    relationship: background
+    location: "https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf"
+related_formalizations: []
+status:
+  scope: "Disproves WOWII 422d at n = 16 and across the infinite 4k-vertex family twinBridgeGraph k (k >= 4), proves the optimal universal repair i(G) <= alpha(G[V - D]) + |E(G[D])|, and isolates E(G[D]) = empty as a positive criterion."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini"]
+      framework: "Agentic CLI"
+      tool_setup: "AI-assisted counterexample discovery, deductive Lean 4 formalization, and exhaustive small-graph verification."
+      cost:
+        wall_time: "Less than one day"
+        spend_usd: "not tracked"
+        hardware: "Local workstation"
+      prompting_notes: "Solve and formally verify open mathematical conjectures."
+  spend_usd: "not tracked"
+  notes: "An AI assistant helped discover the counterexample family and universal repair proof, formalize the Lean proofs, and prepare the manuscript."
+fidelity:
+  divergences: "Identifies D with vertices v whose closed neighborhood N[v] contains N[u] for some u != v directly from Conjecture 422d and UHD Definition 120, and verifies equality with the reversed inclusion on twinBridgeGraph k (k >= 2)."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Machine-checked deductive Lean 4 proofs verified under Lean, leanchecker, nanoda, and con-ron, with exhaustive finite companion verification. Human peer review is pending."
+alignment:
+  namespace: NeighborDomIndepDom
+  statements:
+    - source: "Written on the Wall II, entry 422d (counterexample)"
+      lean: NeighborDomIndepDom.not_conjecture422d
+      module: Solution
+      status: proved
+      note: "Explicit 16-vertex disproof via twinBridgeGraph 4."
+    - source: "Infinite 4k-vertex counterexample family"
+      lean: NeighborDomIndepDom.twinBridgeGraph_invariants
+      module: Solution
+      status: proved
+      note: "Exact parameters for twinBridgeGraph k (k >= 2) with unbounded deficit for k >= 4."
+    - source: "Sharp universal repair inequality"
+      lean: NeighborDomIndepDom.indepDom_le_indep_compl_add_edges
+      module: Solution
+      status: proved
+      note: "Proves i(G) <= alpha(G[V - D]) + |E(G[D])| universally."
+    - source: "Empty-edge positive dichotomy"
+      lean: NeighborDomIndepDom.conjecture422d_of_no_internal_edges
+      module: Solution
+      status: proved
+      note: "Proves Conjecture 422d holds whenever |E(G[D])| = 0."
+acknowledgements: "Lean and Mathlib contributors."

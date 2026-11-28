@@ -1,0 +1,68 @@
+% Copyright 2026 Ronak Patel (Avon Labs). SPDX-License-Identifier: Apache-2.0
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Disproof and sharp repair of Graffiti.pc Conjecture 422d}
+\author{Ronak Patel (Avon Labs)}
+\date{November 27, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G=(V,E)$ be a finite simple graph with independent domination number $i(G)$ and neighbor-dominator set $D=\{v\in V : \exists u\ne v,\, N[u]\subseteq N[v]\}$. Entry~422d in DeLaVi\~na's \emph{Written on the Wall II} catalog (December 8, 2010) asks whether every connected graph on $n>3$ vertices satisfies $i(G)\le \alpha(G[V\setminus D])+\lfloor(|E(G[D])|+1)/3\rfloor$. We refute Conjecture~422d at $n=16$ via a twin-bridge graph $G_4$ achieving $\alpha(G_4[V\setminus D])=2$, $|E(G_4[D])|=4$, and $i(G_4)=4>3$, and construct an infinite connected family $G_k$ on $4k$ vertices ($k\ge 2$) satisfying $i(G_k)=k$ while $\alpha(G_k[V\setminus D])=2$ and $|E(G_k[D])|=k$. Conversely, we prove the sharp universal repair $i(G)\le \alpha(G[V\setminus D])+|E(G[D])|$ for all finite simple graphs, showing that the unit coefficient on $|E(G[D])|$ cannot be reduced and that Conjecture~422d holds whenever $E(G[D])=\emptyset$. All results are formally verified in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+In December 2010, DeLaVi\~na's automated conjecturing system \emph{Graffiti.pc} recorded Entry~422d in \emph{Written on the Wall II}~\cite{wowii}:
+\begin{quote}\itshape
+\textbf{422d.} Let $G$ be a connected graph on $n>3$ vertices and $D$ the set of vertices each of whose closed neighborhood contains the closed neighborhood of some other vertex. Then $i(G)\le \alpha(G[V-D])+\lfloor(|E(G[D])|+1)/3\rfloor$.
+\end{quote}
+Because the floor term vanishes when $|E(G[D])|\le 1$, Conjecture~422d reflects the expectation that closed-neighborhood domination within $D$ restricts independent dominating extensions outside $V\setminus D$. When $D$ contains vertex-disjoint adjacent twin pairs bridging separate cliques, however, each twin edge forces a vertex of any independent dominating set while contributing only one edge inside $G[D]$.
+
+\section{Infinite counterexample family}
+For each integer $k\ge 1$, define the $4k$-vertex graph $G_k$ on $V=X\cup Y\cup A\cup B$, where $X=\{x_0,\dots,x_{k-1}\}$ and $Y=\{y_0,\dots,y_{k-1}\}$ induce disjoint copies of $K_k$, and for each $0\le j<k$ the vertices $a_j\in A$ and $b_j\in B$ form an edge $a_jb_j$ joined completely to $\{x_j,y_j\}$.
+
+\begin{theorem}[Counterexample family and disproof of 422d]\label{thm:ce}
+For every $k\ge 2$, $G_k$ is a connected simple graph on $4k>3$ vertices satisfying:
+\begin{enumerate}
+\item $D = A\cup B = \{v\in V : \exists u\ne v,\, N[v]\subseteq N[u]\}$ has order $2k$;
+\item $\alpha(G_k[V\setminus D]) = 2$;
+\item $|E(G_k[D])| = k$;
+\item $i(G_k) = k$.
+\end{enumerate}
+In particular, $G_4$ ($n=16$) satisfies $i(G_4)=4>3=2+\lfloor(4+1)/3\rfloor$, refuting Conjecture~422d, and $i(G_k)-(\alpha(G_k[V\setminus D])+\lfloor(|E(G_k[D])|+1)/3\rfloor)=k-2-\lfloor(k+1)/3\rfloor\to\infty$ as $k\to\infty$.
+\end{theorem}
+\begin{proof}
+Connectivity follows because every $x_j$ connects to $x_0$, every $y_j$ connects to $y_0$, and $a_0$ joins $x_0$ to $y_0$, while each $a_j,b_j$ joins $x_j$. For $k\ge 2$, every vertex in $X$ has at least one neighbor in $X\setminus\{x_j\}$ and is adjacent to $b_j$, so its closed neighborhood cannot be contained in that of any other vertex in $X$, $Y$, or $A\cup B$; symmetrically for $Y$. Meanwhile, $N[a_j]=N[b_j]=\{x_j,y_j,a_j,b_j\}$ for every $j$, and no other closed neighborhood contains $N[a_j]$, so both the neighbor-dominator set $D$ and the neighbor-dominated set equal $A\cup B$.
+
+Because $V\setminus D = X\cup Y$ is the disjoint union of two cliques $K_k$, we have $\alpha(G_k[V\setminus D])=2$ (witnessed by $\{x_0,y_0\}$). Inside $D=A\cup B$, the only edges are the $k$ disjoint matching edges $a_jb_j$, so $|E(G_k[D])|=k$. Finally, $A=\{a_0,\dots,a_{k-1}\}$ is an independent dominating set of size $k$, giving $i(G_k)\le k$; conversely, any independent dominating set $I$ must intersect $N[a_j]=\{x_j,y_j,a_j,b_j\}$ for every $0\le j<k$, and these $k$ sets are pairwise disjoint, forcing $|I|\ge k$.
+\end{proof}
+
+\section{Sharp universal repair and empty-edge dichotomy}
+\begin{theorem}[Sharp universal repair]\label{thm:repair}
+For every finite simple graph $G=(V,E)$, letting $D=\{v\in V:\exists u\ne v,\, N[u]\subseteq N[v]\}$,
+\[
+i(G) \le \alpha(G[V\setminus D]) + |E(G[D])|.
+\]
+Moreover, by Theorem~\ref{thm:ce}, the unit coefficient on $|E(G[D])|$ is asymptotically sharp, and whenever $E(G[D])=\emptyset$ we have $i(G)\le \alpha(G[V\setminus D])$ so Conjecture~422d holds.
+\end{theorem}
+\begin{proof}
+Choose an inclusion-maximal independent set $I_0$ of $G[V\setminus D]$, so $|I_0|\le \alpha(G[V\setminus D])$ and every vertex in $(V\setminus D)\setminus I_0$ has a neighbor in $I_0$. Extend $I_0$ to a maximal independent set $I\supseteq I_0$ of $G$; then $I$ is an independent dominating set of $G$, giving $i(G)\le |I| = |I_0| + |I\setminus I_0|$.
+
+Every $v\in I\setminus I_0$ must lie in $D$, since otherwise $v\in (V\setminus D)\setminus I_0$ would have a neighbor in $I_0\subseteq I$. By definition of $D$, each $v\in I\setminus I_0$ admits a vertex $u_v\ne v$ with $N[u_v]\subseteq N[v]$. Then $u_v\in N[u_v]\subseteq N[v]$ with $u_v\ne v$ forces $vu_v\in E(G)$, whence $u_v\notin I$ by independence of $I$. Moreover $u_v\in D$: if $u_v\notin D$, then since $u_v\notin I_0\subseteq I$, some $z\in I_0$ is adjacent to $u_v$, giving $z\in N[u_v]\subseteq N[v]$; hence either $z=v$ (contradicting $v\notin I_0$) or $vz\in E(G)$ (contradicting independence of $I$).
+
+Thus each $v\in I\setminus I_0$ gives an edge $e_v=\{v,u_v\}\in E(G[D])$ having one endpoint in $I$ and one outside $I$. Consequently $v\mapsto e_v$ is injective from $I\setminus I_0$ into $E(G[D])$, yielding $|I\setminus I_0|\le |E(G[D])|$ and $i(G)\le |I_0|+|I\setminus I_0|\le \alpha(G[V\setminus D])+|E(G[D])|$.
+\end{proof}
+
+\section{Formal verification and authorship}
+Working in the namespace \texttt{NeighborDomIndepDom}, the Lean~4 module verifies all definitions together with Theorem~\ref{thm:ce} (\texttt{not\_\allowbreak conjecture422d} and \texttt{twinBridgeGraph\_\allowbreak invariants}) and Theorem~\ref{thm:repair} (\texttt{indepDom\_\allowbreak le\_indep\_\allowbreak compl\_\allowbreak add\_edges} and \texttt{conjecture422d\_\allowbreak of\_no\_\allowbreak internal\_\allowbreak edges}), without \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide} and using only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The standalone \texttt{Challenge} module and full deductive \texttt{Solution} module match under \texttt{lake comparator} and replay cleanly across the Lean kernel, \texttt{leanchecker}, \texttt{nanoda}, and \texttt{con-ron}. A standalone Python companion (\texttt{verify.py}) independently verifies every connected graph on $4\le n\le 6$ vertices and $G_k$ for $2\le k\le 9$.
+
+An AI assistant helped discover the counterexample family and universal repair proof, formalize the Lean proofs, and prepare the manuscript. Human peer review is pending.
+
+\begin{thebibliography}{2}\raggedright
+\bibitem{wowii} E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, entry 422d (announced December 8, 2010), update of November 5, 2026. \url{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf}.
+\bibitem{dpw2011} E. DeLaVi\~na, R. Pepper, and B. Waller, \emph{Graffiti.pc on the Independent-Domination Number of a Graph}, Congressus Numerantium \textbf{211} (2011), 51--59. \url{https://www.uhd.edu/documents/academics/sciences/dpw-cn2011.pdf}.
+\end{thebibliography}
+\end{document}
